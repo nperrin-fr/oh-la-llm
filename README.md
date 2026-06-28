@@ -27,9 +27,20 @@ From the shell:
 python -m ohlallm "everyone over 40, oldest first"
 # -> SELECT * FROM people WHERE age > 40 ORDER BY age DESC
 
+python -m ohlallm "how many people live in Lausanne"
+# -> SELECT COUNT(*) FROM people WHERE city = 'Lausanne'
+
+python -m ohlallm "move everyone in Geneva to Lausanne"
+# -> UPDATE people SET city = 'Lausanne' WHERE city = 'Geneva'
+
 python -m ohlallm --schema schema.json "delete people under 18"
 # -> DELETE FROM people WHERE age < 18
 ```
+
+It knows petit-db's whole little dialect — `CREATE TABLE` / `CREATE INDEX`,
+`INSERT`, `SELECT` (with `COUNT(*)`), `UPDATE`, `DELETE`, `EXPLAIN`, `DROP TABLE`
+— and is told to answer `-- unsupported` rather than reach for anything outside
+it (there are no joins).
 
 From Python:
 

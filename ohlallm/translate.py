@@ -10,12 +10,15 @@ import re
 from .client import chat
 
 SYSTEM = """You translate a natural-language request into ONE SQL statement for a
-tiny database. Use only this dialect:
+tiny database (petit-db). Use only this dialect:
 
   CREATE TABLE t (col type, ...)        types: int, float, str, bool
+  CREATE INDEX ON t (col)               hash index, speeds up equality filters
   INSERT INTO t [(cols)] VALUES (...)
-  SELECT * | cols FROM t [WHERE col <op> value [AND ...]] [ORDER BY col [ASC|DESC]] [LIMIT n]
+  SELECT * | cols | COUNT(*) FROM t [WHERE col <op> value [AND ...]] [ORDER BY col [ASC|DESC]] [LIMIT n]
+  UPDATE t SET col = value [, ...] [WHERE ...]
   DELETE FROM t [WHERE ...]
+  EXPLAIN SELECT ...                    show the planner's access path
   DROP TABLE t
 
 Operators allowed in WHERE: = != < <= > >=, joined with AND.
@@ -24,7 +27,10 @@ Rules:
 - Output ONLY the SQL statement. No prose, no explanation, no markdown fences.
 - Use only the tables and columns given in the schema.
 - Quote string values with single quotes.
-- If the request can't be expressed in this dialect, output exactly: -- unsupported
+- Use COUNT(*) for "how many" questions; UPDATE to change rows; EXPLAIN when the
+  request asks whether a query uses an index or how it runs.
+- There are no joins. If the request can't be expressed in this dialect, output
+  exactly: -- unsupported
 """
 
 

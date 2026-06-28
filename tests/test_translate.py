@@ -19,6 +19,11 @@ class TestRendering(unittest.TestCase):
         self.assertIn("people(name str, age int, city str)", msgs[1]["content"])
         self.assertIn("over 40", msgs[1]["content"])
 
+    def test_system_prompt_covers_the_dialect(self):
+        system = build_messages("x", SCHEMA)[0]["content"]
+        for statement in ("CREATE INDEX", "UPDATE", "COUNT(*)", "EXPLAIN", "-- unsupported"):
+            self.assertIn(statement, system)
+
 
 class TestCleanSql(unittest.TestCase):
     def test_plain(self):

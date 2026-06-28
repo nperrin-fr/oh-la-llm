@@ -23,6 +23,10 @@ def offline():
             "SELECT * FROM people WHERE age > 40 ORDER BY age DESC",
         "names of people in Lausanne":
             "SELECT name FROM people WHERE city = 'Lausanne'",
+        "how many people live in Geneva":
+            "SELECT COUNT(*) FROM people WHERE city = 'Geneva'",
+        "move everyone in Geneva to Lausanne":
+            "UPDATE people SET city = 'Lausanne' WHERE city = 'Geneva'",
     }
 
     def fake_model(messages):
