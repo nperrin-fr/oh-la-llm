@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oh-la-llm"
+version = "0.1.0"
+description = "Translate human language into petit-db SQL via any OpenAI-compatible API."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+ohlallm = "ohlallm.cli:main"
+
+[tool.setuptools]
+packages = ["ohlallm"]
